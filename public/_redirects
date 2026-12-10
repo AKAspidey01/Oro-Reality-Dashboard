@@ -1,0 +1,3 @@
+# Single-page app: serve index.html for every route so deep links and refreshes work.
+# Real files (JS, CSS, images) are matched first and served as usual.
+/*    /index.html   200
