@@ -1,0 +1,24 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+
+// Converts a pixel value to rem. Usage: rem(24px) => 1.5rem
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Returns a named breakpoint value. Usage: breakpoint('md')
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Available: #{map.keys($breakpoints)}';
+  }
+  @return map.get($breakpoints, $name);
+}
+
+// Returns a named z-index layer. Usage: z('modal')
+@function z($layer) {
+  @if not map.has-key($z-layers, $layer) {
+    @error 'Unknown z-layer "#{$layer}". Available: #{map.keys($z-layers)}';
+  }
+  @return map.get($z-layers, $layer);
+}

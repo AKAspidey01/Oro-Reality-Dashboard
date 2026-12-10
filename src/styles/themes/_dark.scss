@@ -1,0 +1,8 @@
+// Dark theme. Not enabled yet: the product ships with the light theme first. To enable it,
+// redefine every token from _light.scss here and expose the toggle in Settings.
+
+@layer base {
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

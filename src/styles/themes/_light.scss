@@ -1,0 +1,58 @@
+// Light theme — the default. Semantic tokens are mapped into Tailwind via `@theme inline`
+// in tailwind.css, so components never reference raw hex values.
+
+@layer base {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    // Surfaces: a cool mineral canvas with white panels on top.
+    --canvas: #eff1f4;
+    --surface: #ffffff;
+    --surface-muted: #f5f6f8;
+    --surface-sunken: #e2e5ea;
+    --line: rgb(28 35 49 / 0.08);
+    --line-strong: rgb(28 35 49 / 0.16);
+
+    // Text: graphite ink, never pure black.
+    --ink: #1c2331;
+    --ink-muted: #5a6373;
+    --ink-subtle: #8b93a1;
+    --ink-inverse: #ffffff;
+
+    // Accent: blueprint blue — interaction, focus and primary data series only.
+    --accent: #2f55d4;
+    --accent-hover: #2546b8;
+    --accent-soft: #e7ecfb;
+
+    // Status hues (shared by properties, leads, sales and events).
+    --success: #1b7a4b;
+    --success-soft: #e2f3e9;
+    --warning: #a35f00;
+    --warning-soft: #fbefd9;
+    --danger: #c0352b;
+    --danger-soft: #fbe5e3;
+    --violet: #6a46c6;
+    --violet-soft: #eee8fb;
+
+    // Dashboard data hues: a warm highlight paired with graphite navy; muted hatch for the rest.
+    --chart-highlight: #e8692c;
+    --chart-highlight-soft: #fdeee5;
+    --chart-navy: #1c2331;
+    --chart-muted: #c4cad5;
+    --positive-chip: #dff5c4;
+    --positive-chip-ink: #2c5e10;
+
+    // Calendar event types: soft, distinct hues used as pastel gradients and icon badges.
+    --event-blue: #3b7cf6;
+    --event-violet: #8b5cf6;
+    --event-teal: #14b8a6;
+    --event-amber: #f59e0b;
+    --event-indigo: #6366f1;
+    --event-pink: #ec4899;
+    --event-slate: #64748b;
+    --event-emerald: #10b981;
+
+    --scrim: rgb(20 26 38 / 0.36);
+  }
+}

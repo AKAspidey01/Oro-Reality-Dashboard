@@ -1,0 +1,30 @@
+// Tailwind's Preflight is the base reset. Add only project-specific resets here that
+// Preflight does not cover, to avoid duplicating rules.
+
+@layer base {
+  // Creates a stacking context for the app so portals (modals, drawers, toasts) rendered
+  // outside #root always layer above application content.
+  #root {
+    isolation: isolate;
+    min-height: 100dvh;
+  }
+
+  // Lock page scroll while a modal dialog or drawer is open.
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
+  // Native controls inherit the app's typography.
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}

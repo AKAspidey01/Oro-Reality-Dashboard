@@ -1,0 +1,16 @@
+// Shared @keyframes live here once motion design is defined. Prefer Tailwind's
+// `animate-*` / `transition-*` utilities; reserve this file for keyframes reused by SCSS modules.
+
+// Accessibility guard: honour the OS "reduce motion" setting for every animation and transition.
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

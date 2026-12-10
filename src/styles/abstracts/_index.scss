@@ -1,0 +1,4 @@
+// Single import point for SCSS abstracts: @use '@/styles/abstracts' as *;
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

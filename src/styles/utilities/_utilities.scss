@@ -1,0 +1,5 @@
+// Global helper classes that genuinely need Sass (loops, maps, functions).
+//
+// Prefer Tailwind utilities. For a new reusable utility, define it with `@utility` in
+// tailwind.css so it supports variants. Anything added here must be wrapped in
+// `@layer utilities { ... }` so it participates in Tailwind's cascade ordering.

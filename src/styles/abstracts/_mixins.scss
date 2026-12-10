@@ -1,0 +1,38 @@
+@use 'functions' as *;
+
+// Mobile-first media query. Usage: @include respond-above('md') { ... }
+@mixin respond-above($name) {
+  @media (min-width: breakpoint($name)) {
+    @content;
+  }
+}
+
+// Desktop-first media query. Usage: @include respond-below('md') { ... }
+@mixin respond-below($name) {
+  @media (max-width: calc(#{breakpoint($name)} - 0.02px)) {
+    @content;
+  }
+}
+
+// Scopes styles to the dark theme, matching Tailwind's `dark:` variant.
+@mixin dark-theme {
+  :where([data-theme='dark']) & {
+    @content;
+  }
+}
+
+// Applies styles only on devices with a real hover capability.
+@mixin hover-supported {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Wraps motion so it is skipped for users who prefer reduced motion.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

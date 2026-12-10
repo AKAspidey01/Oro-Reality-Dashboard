@@ -1,0 +1,11 @@
+// Global SCSS entry, loaded after tailwind.css (see src/main.tsx).
+//
+// Abstracts (variables, functions, mixins) emit no CSS. Component-level SCSS modules pull them
+// in with: @use '@/styles/abstracts' as *;
+
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+@use 'themes/light';
+@use 'themes/dark';
+@use 'utilities/utilities';

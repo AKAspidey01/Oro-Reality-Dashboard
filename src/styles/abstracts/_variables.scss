@@ -1,0 +1,24 @@
+// Sass-only values that cannot be expressed as CSS custom properties.
+// Visual design tokens (colors, typography, spacing, shadows) belong in Tailwind's @theme
+// (src/styles/tailwind.css) so utilities and SCSS share a single source of truth.
+
+// Mirrors Tailwind's default breakpoints. Media queries cannot read CSS variables, so SCSS
+// needs its own copy — keep in sync if breakpoints are customised in @theme.
+$breakpoints: (
+  'sm': 40rem,
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 80rem,
+  '2xl': 96rem,
+);
+
+// Stacking order for overlay layers (dropdowns, drawers, modals, popovers, toasts).
+$z-layers: (
+  'base': 0,
+  'dropdown': 1000,
+  'sticky': 1100,
+  'drawer': 1200,
+  'modal': 1300,
+  'popover': 1400,
+  'toast': 1500,
+);
