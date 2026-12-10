@@ -1,10 +1,11 @@
 import { ChevronDown, LogOut, Settings2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Avatar } from '@/components/common/Avatar';
 import { Menu } from '@/components/overlays/Menu';
 import { ROUTE_PATHS } from '@/constants/routes';
+import { adminAccountService } from '@/services/local/admin-account';
 import { useAuthStore } from '@/store/auth.store';
 
 import { SignOutDialog } from './SignOutDialog';
@@ -12,8 +13,19 @@ import { SignOutDialog } from './SignOutDialog';
 /** Signed-in account control in the top bar. */
 export const AccountMenu = () => {
   const admin = useAuthStore((state) => state.admin);
+  const updateAdmin = useAuthStore((state) => state.updateAdmin);
   const navigate = useNavigate();
   const [confirmSignOut, setConfirmSignOut] = useState(false);
+
+  // The session keeps a copy of the profile; refresh it once so stored changes show up.
+  useEffect(() => {
+    void adminAccountService.get().then((account) => {
+      const current = useAuthStore.getState().admin;
+      if (current && (current.fullName !== account.fullName || current.email !== account.email)) {
+        updateAdmin(account);
+      }
+    });
+  }, [updateAdmin]);
 
   if (!admin) return null;
   const displayName = admin.fullName || admin.username;

@@ -14,10 +14,13 @@ export const DEFAULT_ADMIN_CREDENTIALS = { username: 'admin', password: 'Admin@1
 
 /** Demo profile for the administrator of the fictional agency in the sample data. */
 const DEFAULT_PROFILE: AdminProfileInput = {
-  fullName: 'Karthik Reddy',
-  email: 'karthik.reddy@bayviewrealty.in',
+  fullName: 'Anil Krishna',
+  email: 'anil.krishna@bayviewrealty.in',
   phone: '+91 98480 21345',
 };
+
+/** Earlier demo profile; accounts still showing it unedited move to the current default. */
+const PREVIOUS_DEFAULT = { fullName: 'Karthik Reddy', email: 'karthik.reddy@bayviewrealty.in' };
 
 interface StoredAdminAccount extends AdminAccount {
   passwordSalt: string;
@@ -67,8 +70,19 @@ const save = (account: StoredAdminAccount): void => {
 
 const loadAccount = async (): Promise<StoredAdminAccount> => {
   const stored = readJson(STORAGE_KEYS.adminAccount, isStoredAdminAccount);
-  // Accounts saved before profile fields existed get the demo profile.
-  if (stored) return { ...DEFAULT_PROFILE, ...stored };
+  if (stored) {
+    // Accounts saved before profile fields existed get the demo profile.
+    const account = { ...DEFAULT_PROFILE, ...stored };
+    if (
+      account.fullName === PREVIOUS_DEFAULT.fullName &&
+      account.email === PREVIOUS_DEFAULT.email
+    ) {
+      account.fullName = DEFAULT_PROFILE.fullName;
+      account.email = DEFAULT_PROFILE.email;
+      save(account);
+    }
+    return account;
+  }
 
   const passwordSalt = createSalt();
   const account: StoredAdminAccount = {
